@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>003 - ENGINEER | 美漫風多益單字圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFFDF5; --ink: #111111; --red: #E62429; --blue: #0055B8; --yellow: #FFD200;
+      --border: 4px solid var(--ink); --shadow: 6px 6px 0 var(--ink);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background-color: #1B1E28;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 16px 16px; font-family: 'Inter', 'Noto Sans TC', sans-serif; padding: 24px;
+    }
+    .comic-card {
+      width: 1280px; height: 720px; background-color: var(--paper);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1.5px, transparent 1.5px);
+      background-size: 12px 12px; border: 5px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
+      padding: 22px; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; position: relative; overflow: hidden;
+    }
+    .header-panel {
+      background: var(--red); border: var(--border); box-shadow: var(--shadow);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF;
+    }
+    .word-group { display: flex; align-items: center; gap: 14px; }
+    .word-title { font-family: 'Bangers', cursive; font-size: 56px; letter-spacing: 3px; color: var(--yellow); text-shadow: 4px 4px 0 var(--ink); line-height: 1; }
+    .phonetic { font-size: 20px; font-weight: 700; color: #FFE6E6; }
+    .pos-badge { background: var(--blue); color: #FFFFFF; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 4px 12px; font-weight: 800; font-size: 16px; transform: rotate(-2deg); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .comic-btn {
+      background: #FFFFFF; color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      padding: 6px 14px; font-family: 'Inter', 'Noto Sans TC', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .comic-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); background: var(--yellow); }
+    .comic-btn.bonus-btn { background: var(--blue); color: #FFFFFF; }
+    .meaning-box { background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 8px 18px; font-size: 24px; font-weight: 900; }
+    .panels-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; }
+    .panel { background: #FFFFFF; border: var(--border); box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .panel:hover { transform: translate(-2px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+    .panel-tag { align-self: flex-start; background: var(--ink); color: var(--yellow); font-family: 'Bangers', 'Noto Sans TC', sans-serif; font-size: 20px; letter-spacing: 1.5px; padding: 4px 14px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--red); }
+    .panel-tag.blue-shadow { box-shadow: 3px 3px 0 var(--blue); }
+    .list-item { border-bottom: 2px dashed #D4D4D4; padding: 6px 8px; font-size: 16px; line-height: 1.45; color: var(--ink); border-radius: 4px; cursor: pointer; }
+    .list-item:hover { background-color: #FFF9D6; }
+    .list-item:last-child { border-bottom: none; }
+    .term { font-weight: 800; color: var(--blue); font-size: 17px; }
+    .pos-mini { display: inline-block; background: #EFEFEF; border: 1.5px solid var(--ink); padding: 0 6px; font-size: 12px; font-weight: 800; margin: 0 4px; }
+    .vs-box { border: 3px solid var(--ink); padding: 12px 14px; background: #FFF9D6; }
+    .vs-box.red-tint { background: #FFEAEA; }
+    .vs-title { font-weight: 900; font-size: 18px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .vs-badge { background: var(--red); color: #FFF; font-size: 12px; padding: 2px 8px; border: 2px solid var(--ink); }
+    .vs-badge.blue { background: var(--blue); }
+    .vs-desc { font-size: 15px; line-height: 1.5; color: #222; }
+    .speech-panel { background: var(--yellow); border: var(--border); box-shadow: var(--shadow); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .speech-label { background: var(--red); color: #FFFFFF; font-family: 'Bangers', 'Noto Sans TC', sans-serif; font-size: 22px; padding: 8px 16px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; transform: rotate(-2deg); cursor: pointer; }
+    .speech-content { flex: 1; }
+    .en-sentence { font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.35; margin-bottom: 4px; }
+    .en-sentence mark { background: var(--red); color: #FFFFFF; padding: 0 6px; }
+    .zh-sentence { font-size: 16px; font-weight: 700; color: #2B2B2B; }
+    .issue-tag { font-family: 'Bangers', cursive; font-size: 22px; color: var(--ink); border-left: 3px solid var(--ink); padding-left: 16px; white-space: nowrap; }
+    .bonus-modal { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.78); display: none; align-items: center; justify-content: center; padding: 32px; z-index: 20; }
+    .bonus-modal.open { display: flex; }
+    .bonus-sheet { width: 100%; max-width: 820px; background: var(--paper); border: 5px solid var(--ink); box-shadow: 10px 10px 0 var(--yellow); padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .bonus-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+    .bonus-title { font-family: 'Bangers', 'Noto Sans TC', sans-serif; font-size: 28px; color: var(--blue); }
+    .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bonus-card { background: #FFFFFF; border: 3px solid var(--ink); padding: 14px; font-size: 15px; line-height: 1.55; }
+    .bonus-card h3 { font-size: 16px; font-weight: 900; color: var(--red); margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main class="comic-card">
+    <header class="header-panel">
+      <div class="word-group">
+        <span class="pos-badge">n. / v.</span>
+        <h1 class="word-title">ENGINEER</h1>
+        <span class="phonetic">/ˌen.dʒɪˈnɪr/</span>
+        <button class="comic-btn" onclick="speakText('engineer')">🔊 發音</button>
+      </div>
+      <div class="header-actions">
+        <button class="comic-btn bonus-btn" onclick="toggleBonus(true)">⚡ 補充筆記</button>
+        <div class="meaning-box">工程師；設計、策劃</div>
+      </div>
+    </header>
+
+    <section class="panels-grid">
+      <article class="panel">
+        <div class="panel-tag">WORD FAMILY 詞性演變</div>
+        <div class="list-item" onclick="speakText('engineer')"><span class="term">engineer</span> <span class="pos-mini">n./v.</span> 工程師；設計策劃</div>
+        <div class="list-item" onclick="speakText('engineering')"><span class="term">engineering</span> <span class="pos-mini">n.</span> 工程學；工程部門</div>
+        <div class="list-item" onclick="speakText('engineered')"><span class="term">engineered</span> <span class="pos-mini">adj.</span> 經設計製造的</div>
+        <div class="list-item" onclick="speakText('engine')"><span class="term">engine</span> <span class="pos-mini">n.</span> 引擎、發動機</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-tag blue-shadow">SYNONYMS 相近詞</div>
+        <div class="list-item" onclick="speakText('architect')"><span class="term">architect</span><br />建築師；系統架構師／策劃者</div>
+        <div class="list-item" onclick="speakText('developer')"><span class="term">developer</span><br />開發人員</div>
+        <div class="list-item" onclick="speakText('orchestrate')"><span class="term">orchestrate</span><br />精心策劃、協調（動詞義）</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-tag">VS. 關鍵差異比較</div>
+        <div class="vs-box">
+          <div class="vs-title"><span class="vs-badge blue">技術／策略</span> engineer</div>
+          <p class="vs-desc">強調運用專業技術<strong>設計製造</strong>，或在商務中<strong>巧妙策劃</strong>複雜結果（如 <em>engineer a merger</em>）。</p>
+        </div>
+        <div class="vs-box red-tint">
+          <div class="vs-title"><span class="vs-badge">外觀／藍圖</span> design</div>
+          <p class="vs-desc">範圍較廣，偏重外觀、結構或藍圖的構思與規劃。</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="speech-panel">
+      <button class="speech-label" onclick="speakText('The management team engineered a strategic restructuring to boost quarterly productivity.')">🔊 EXAMPLE 例句</button>
+      <div class="speech-content">
+        <p class="en-sentence">“The management team <mark>engineered</mark> a strategic restructuring to boost quarterly productivity.”</p>
+        <p class="zh-sentence">管理團隊策劃了一項策略性重組，以提升季度生產力。</p>
+      </div>
+      <div class="issue-tag">TOEIC #003</div>
+    </footer>
+
+    <div id="bonusModal" class="bonus-modal" onclick="if(event.target===this) toggleBonus(false)">
+      <div class="bonus-sheet">
+        <div class="bonus-header">
+          <span class="bonus-title">⚡ ENGINEER 補充筆記 & 多益考點</span>
+          <button class="comic-btn" onclick="toggleBonus(false)">✕ 關閉</button>
+        </div>
+        <div class="bonus-grid">
+          <div class="bonus-card">
+            <h3>📌 高頻搭配詞（Collocations）</h3>
+            <p>• <strong>software / civil engineer</strong>（軟體／土木工程師）</p>
+            <p>• <strong>engineering department</strong>（工程部門）</p>
+            <p>• <strong>engineer a solution / merger</strong>（策劃方案／併購）</p>
+            <p>• <strong>custom-engineered</strong>（客製化設計的）</p>
+          </div>
+          <div class="bonus-card">
+            <h3>🧠 記憶法與多益考點</h3>
+            <p><strong>字源</strong>：<em>engine</em>（巧思）＋ <em>-eer</em>（從事……的人）。</p>
+            <p><strong>考點</strong>：Part 5 常考被動語態 <em>was expertly ______ by...</em>，需選過去分詞 <strong>engineered</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+    function toggleBonus(show) { document.getElementById('bonusModal').classList.toggle('open', show); }
+  </script>
+</body>
+</html>
